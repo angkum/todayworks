@@ -1,0 +1,25 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Direct from '../components/Direct.astro';
+import { contact as s, site } from '../data/site';
+const f = s.fields;
+---
+<section id="s19" class="sec s19"><div class="in">
+  <SectionHead {...s} />
+  <div class="form">
+    <form id="form" method="post" action={site.formEndpoint || undefined} data-endpoint={site.formEndpoint} data-sending={s.sending}>
+      <fieldset><legend>{s.channelLabel}</legend><div class="opts">{s.channels.map((c, i) => <label><input type="radio" name="channel" value={c} checked={i === 0} required /><span>{c}</span></label>)}</div></fieldset>
+      <div class="fd"><label class="lb" for="f-name">{f.name.label}</label><input id="f-name" name="name" autocomplete="name" placeholder={f.name.hint} maxlength="40" required /></div>
+      <div class="fd"><label class="lb" for="f-phone">{f.phone.label}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder={f.phone.hint} pattern="[0-9+\-\s]{9,20}" title={f.phone.hint} required /></div>
+      <div class="fd"><label class="lb" for="f-biz">{f.business.label}</label><input id="f-biz" name="business" placeholder={f.business.hint} maxlength="80" required /></div>
+      <div class="fd"><label class="lb" for="f-msg">{f.message.label}</label><textarea id="f-msg" name="message" placeholder={f.message.hint} maxlength="2000"></textarea></div>
+      <div class="agree"><input id="f-agree" name="agree" type="checkbox" value="yes" required /><label for="f-agree">{s.agree}</label><a href="/privacy/" target="_blank">{s.agreeLink}</a></div>
+      <button class="btn" type="submit">{s.submit}</button>
+      <p class="fail" id="fail" role="alert" hidden>{s.fail}</p>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3>{s.okTitle}</h3><p>{s.okBody}</p></div>
+  </div>
+  <Direct />
+  <h3 class="sub">{s.nextTitle}</h3>
+  <ol class="grid">{s.next.map((n, i) => <li class="card"><h3>{i + 1}. {n.title}</h3><p>{n.body}</p></li>)}</ol>
+</div></section>

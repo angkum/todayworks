@@ -1,0 +1,20 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import { services as s } from '../data/site';
+const { bg } = Astro.props;
+---
+<section id="s03" class={`sec bg-${bg}`}><div class="in">
+  <SectionHead {...s} />
+  <table class="svc" role="table">
+    <thead role="rowgroup"><tr role="row">{s.heads.map((h) => <th scope="col" role="columnheader">{h}</th>)}</tr></thead>
+    <tbody role="rowgroup">{s.items.map((i) => (
+      <tr role="row" class:list={[{ main: i.main }]}>
+        <th scope="row" role="rowheader"><span class="nm"><span class="ic"><Icon name={i.icon} /></span><span><b>{i.name}</b><small>{i.sub}</small></span></span></th>
+        <td role="cell" data-h={s.heads[1]}><span>{i.what}</span></td>
+        <td role="cell" data-h={s.heads[2]}><span class="tag">{i.role}</span></td>
+        <td role="cell" data-h={s.heads[3]}><span>{i.when}</span></td>
+      </tr>
+    ))}</tbody>
+  </table>
+</div></section>

@@ -1,0 +1,8 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import { rules as s } from '../data/site';
+---
+<section id="s12" class="sec s12 bg-deep"><div class="in">
+  <SectionHead label={s.label} title={s.title} />
+  <ul class="rules">{s.items.map((i) => <li><h3>{i.title}</h3><p>{i.body}</p></li>)}</ul>
+</div></section>

@@ -1,0 +1,14 @@
+---
+import Logo from './Logo.astro';
+import { site, footer, ui } from '../data/site';
+import { rich } from '../data/text';
+import { menu } from '../data/sections';
+const keys = ['ceo', 'bizNo', 'address', 'phone', 'email', 'hours'] as const;
+---
+<footer class="foot"><div class="in">
+  <div class="top"><Logo /><nav aria-label="하단 메뉴">{menu.slice(-4).map((m) => <a href={`#${m.id}`}>{m.label}</a>)}<a href="/privacy/"><b>{ui.privacy}</b></a></nav></div>
+  <dl>{keys.map((k) => <div><dt>{footer.labels[k]}</dt><dd set:html={rich(site[k])} /></div>)}</dl>
+  <p>{footer.about}</p>
+  <button type="button" class="motion-btn" data-play={ui.play} data-pause={ui.pause}>{ui.pause}</button>
+  <p>© {new Date().getFullYear()} {site.nameEn}</p>
+</div></footer>

@@ -1,0 +1,27 @@
+---
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { site, ui } from '../data/site';
+import { draft } from '../data/text';
+const { title } = Astro.props as { title: string };
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B1D30" />
+    <title>{title}</title>
+    {draft && <meta name="robots" content="noindex" />}
+    <meta name="description" content={site.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.description} />
+    {site.url && <meta property="og:image" content={new URL('/og.png', site.url).href} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline>document.documentElement.classList.add('js');try{if(localStorage.motion==='off')document.documentElement.classList.add('calm')}catch{}</script>
+  </head>
+  <body><slot />{draft && <p class="draft">{ui.draft}</p>}</body>
+</html>

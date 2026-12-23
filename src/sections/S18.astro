@@ -1,0 +1,14 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import { faq as s } from '../data/site';
+import { rich } from '../data/text';
+const { bg } = Astro.props;
+---
+<section id="s18" class={`sec bg-${bg}`}><div class="in">
+  <SectionHead {...s} />
+  <div class="faq">
+    {s.items.map((i, n) => <details open={n === 0}><summary>{i.q}<Icon name="down" size={20} /></summary><p>{i.a}</p></details>)}
+    <div class="terms"><h3>{s.termsTitle}</h3><dl>{s.terms.map((t) => <div><dt>{t.k}</dt><dd set:html={rich(t.v)} /></div>)}</dl></div>
+  </div>
+</div></section>

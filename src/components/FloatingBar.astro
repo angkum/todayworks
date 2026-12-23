@@ -1,0 +1,10 @@
+---
+import { site, ui } from '../data/site';
+import { pick } from '../data/sections';
+---
+{pick('s19').map((m) => (
+  <div class="float off" id="float">
+    {site.seatsLeft === null ? <span>{ui.floating}</span> : <span>{ui.seats}<b>{site.seatsLeft}</b></span>}
+    <a href={`#${m.id}`}>{ui.apply}</a>
+  </div>
+))}

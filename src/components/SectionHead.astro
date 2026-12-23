@@ -1,0 +1,9 @@
+---
+import { rich, titled } from '../data/text';
+const { label, title, lead } = Astro.props as { label: string; title: string; lead?: string };
+---
+<div class="head">
+  <p class="label">{label}</p>
+  <h2 set:html={titled(title, 'l2')} />
+  {lead && <p class="lead" set:html={rich(lead)} />}
+</div>

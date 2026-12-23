@@ -1,0 +1,6 @@
+---
+import { images } from '../data/images';
+const { name, eager = false, class: cls } = Astro.props as { name: string; eager?: boolean; class?: string };
+const s = images[name];
+---
+<img src={`/img/${name}.jpg`} width={s.w} height={s.h} alt={s.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" class={cls} style={s.pos && `object-position:${s.pos}`} />

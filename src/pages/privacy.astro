@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { privacy as p, site } from '../data/site';
+import { rich } from '../data/text';
+---
+<Base title={`${p.title} | ${site.name}`}>
+  <main class="doc">
+    <a href="/"><Logo /></a>
+    <h1>{p.title}</h1><p>{p.intro}</p>
+    {p.items.map((i) => <><h2>{i.h}</h2><p set:html={rich(i.p)} /></>)}
+    <a class="btn" href="/">{p.back}</a>
+  </main>
+</Base>

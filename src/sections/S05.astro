@@ -1,0 +1,18 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Zoom from '../components/Zoom.astro';
+import { strength as s } from '../data/site';
+const { bg } = Astro.props;
+---
+<section id="s05" class={`sec s05 bg-${bg}`}><div class="in">
+  <SectionHead {...s} />
+  <div class="flow words"><ul>{s.flow.map((w) => <li>{w}</li>)}</ul></div>
+  <div class="grid n2 gap-s">{s.items.map((i) => <div class="card big"><h3>{i.title}</h3><p>{i.body}</p></div>)}</div>
+  <h3 class="sub gap-m">{s.capturesTitle}</h3>
+  <div class="grid gap-s">{s.captures.map((c) => <div class="card shot"><Zoom name={c.img} /><div class="cap"><h3>{c.title}</h3><p>{c.body}</p></div></div>)}</div>
+  <div class="compare gap-m">
+    <div><span>{s.before.label}</span><p>{s.before.text}</p></div>
+    <div class="after"><span>{s.after.label}</span><p>{s.after.text}</p></div>
+  </div>
+  <p class="note">{s.compareNote}</p>
+</div></section>

@@ -1,0 +1,6 @@
+---
+import { pick } from '../data/sections';
+---
+<nav class="tabs" aria-label="바로가기">
+  {pick('s14', 's03', 's19', 's06').map((m) => <a href={`#${m.id}`} class:list={[{ hot: m.id === 's19' }]}>{m.label}</a>)}
+</nav>

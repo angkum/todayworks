@@ -1,0 +1,24 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Zoom from '../components/Zoom.astro';
+import { results as s } from '../data/site';
+import { rich, plain } from '../data/text';
+const { bg } = Astro.props;
+const bars = (s: string) => {
+  const n = plain(s).split(',').map(Number);
+  return n.some(Number.isNaN) ? [] : n.map((v) => (v / Math.max(...n)) * 100);
+};
+---
+<section id="s06" class={`sec bg-${bg}`}><div class="in">
+  <SectionHead {...s} />
+  <div class="grid n2">{s.items.map((i) => (
+    <div class="card case">
+      <span class="tag" set:html={rich(i.type)} /><h3 set:html={rich(i.title)} />
+      <div class="bars" aria-hidden="true">{bars(i.chart).map((v) => <i style={`height:${v}%`}></i>)}</div>
+      <dl class="ba"><div><dt>{s.beforeLabel}</dt><dd set:html={rich(i.before)} /></div><div><dt>{s.afterLabel}</dt><dd set:html={rich(i.after)} /></div></dl>
+      <p set:html={rich(i.metric)} />
+    </div>
+  ))}</div>
+  <h3 class="sub gap-l">{s.proofTitle}</h3>
+  <div class="proof">{s.proofs.map((p) => <div class="card shot"><Zoom name={p} /></div>)}</div>
+</div></section>

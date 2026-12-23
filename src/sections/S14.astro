@@ -1,0 +1,14 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import { price as s } from '../data/site';
+import { rich } from '../data/text';
+const { bg } = Astro.props;
+---
+<section id="s14" class={`sec bg-${bg}`}><div class="in">
+  <SectionHead {...s} />
+  <div class="grid n2">{s.plans.map((p) => (
+    <div class:list={['card plan', { pri: p.main }]}><h3>{p.name}</h3><p>{p.note}</p><p class="won" set:html={rich(p.price)} /><ul>{p.list.map((l) => <li><Icon name="check" size={18} />{l}</li>)}</ul></div>
+  ))}</div>
+  <p class="info">{s.note}</p>
+</div></section>

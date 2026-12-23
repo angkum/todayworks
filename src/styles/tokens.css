@@ -1,0 +1,21 @@
+:root{
+  --main:#1552C4; --glow:color-mix(in srgb,var(--main) 48%,white);
+  --deep:#0B1D30;
+  --main-dark:color-mix(in srgb,var(--main) 75%,black);
+  --main-soft:color-mix(in srgb,var(--main) 8%,white);
+  --main-on-dark:color-mix(in srgb,var(--main) 45%,white);
+  --text:#0F1922; --text2:#46545F; --text3:#5D6975; --bg:#F4F7FA; --line:#E1E8F0;
+  --w:1140px; --w-mid:900px; --w-form:608px; --w-lead:620px;
+  --sec-y:76px; --side:5%; --gap:19px; --pad:23px;
+  --t1:70px; --t2:46px; --t3:43px; --t4:42px; --t5:37px; --t6:29px; --t7:23px; --t8:19px; --t9:16.5px;
+  --b1:16px; --b2:14.4px; --l1:13px; --l2:12.5px; --n1:33px;
+  --r-card:16px; --r-photo:20px; --r-form:24px; --r-input:14px; --r-pill:100px;
+  --head-gap-1:11px; --head-gap-2:14px; --head-gap-3:42px;
+}
+@media(max-width:1240px){:root{--t1:clamp(46px,5.4vw,66px)}}
+@media(max-width:900px){:root{--sec-y:60px;--side:4%}}
+@media(max-width:768px){:root{
+  --sec-y:52px; --t1:clamp(34px,8.4vw,46px); --t2:27px; --t3:26px; --t4:25px; --t5:25px; --t6:23px; --t7:19px; --t8:17px; --t9:16px;
+  --b1:15px; --n1:26px;
+}}
+@media(max-width:380px){:root{--t1:30px}}

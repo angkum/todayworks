@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Drawer from '../components/Drawer.astro';
+import BottomTab from '../components/BottomTab.astro';
+import FloatingBar from '../components/FloatingBar.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Lightbox from '../components/Lightbox.astro';
+import Footer from '../components/Footer.astro';
+import { sections } from '../data/sections';
+import { site, ui } from '../data/site';
+const files = import.meta.glob<{ default: any }>('../sections/*.astro', { eager: true });
+const list = sections.map((s) => ({ ...s, C: files[`../sections/${s.id.toUpperCase()}.astro`].default }));
+---
+<Base title={site.title}>
+  <a class="skip" href="#main">{ui.skip}</a>
+  <Nav />
+  <Drawer />
+  <main id="main">{list.map(({ C, id, bg, band }) => <><C bg={bg} />{band && <CtaBand id={id} />}</>)}</main>
+  <Footer />
+  <FloatingBar />
+  <BottomTab />
+  <Lightbox />
+  <script>import '../scripts/main.ts';</script>
+</Base>

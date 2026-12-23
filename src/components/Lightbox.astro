@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+import { ui } from '../data/site';
+---
+<dialog class="lightbox" id="lightbox" aria-label={ui.zoom}><button type="button" class="icon-btn" data-close aria-label={ui.close}><Icon name="close" /></button><img alt="" /></dialog>

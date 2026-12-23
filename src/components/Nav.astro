@@ -1,0 +1,13 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { pick } from '../data/sections';
+import { ui } from '../data/site';
+---
+<div class="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <button type="button" class="burger" id="burger" aria-label={ui.menu} aria-haspopup="dialog"><Icon name="menu" size={26} /></button>
+  <a class="home" href="/"><Logo /></a>
+  {pick('s03', 's10').map((m) => <a class="nav-link" href={`#${m.id}`}>{m.label}</a>)}
+  {pick('s19').map((m) => <a class="nav-cta" href={`#${m.id}`}>{m.label}</a>)}
+</header>

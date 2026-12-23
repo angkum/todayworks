@@ -1,0 +1,16 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Img from '../components/Img.astro';
+import { about as s, site } from '../data/site';
+import { rich } from '../data/text';
+const { bg } = Astro.props;
+---
+<section id="s10" class={`sec s10 bg-${bg}`}><div class="in two">
+  <div>
+    <SectionHead label={s.label} title={s.title} />
+    <div class="body">{s.body.map((p) => <p>{p}</p>)}</div>
+    <p class="sign">{s.sign}<b set:html={rich(site.ceo)} /></p>
+    <div class="career"><h3>{s.careerTitle}</h3>{s.career.map((c) => <div><span set:html={rich(c.period)} /><span set:html={rich(c.what)} /></div>)}</div>
+  </div>
+  <Img name={s.img} class="portrait" />
+</div></section>

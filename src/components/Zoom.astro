@@ -1,0 +1,7 @@
+---
+import Img from './Img.astro';
+import { images } from '../data/images';
+import { ui } from '../data/site';
+const { name } = Astro.props as { name: string };
+---
+<button type="button" class="zoom" data-zoom={`/img/${name}.jpg`} aria-label={`${images[name].alt} ${ui.zoom}`}><Img name={name} /></button>

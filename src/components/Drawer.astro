@@ -1,0 +1,11 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { menu, pick } from '../data/sections';
+import { ui } from '../data/site';
+---
+<dialog class="drawer" id="drawer" aria-label={ui.menu}>
+  <div class="drawer-top"><Logo /><button type="button" class="icon-btn" data-close aria-label={ui.close}><Icon name="close" /></button></div>
+  <nav><ul>{menu.filter((m) => m.id !== 's19').map((m) => <li><a href={`#${m.id}`}>{m.label}</a></li>)}</ul></nav>
+  {pick('s19').map((m) => <a class="btn" href={`#${m.id}`}>{ui.applyLong}</a>)}
+</dialog>

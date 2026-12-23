@@ -1,0 +1,16 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Img from '../components/Img.astro';
+import { process as s } from '../data/site';
+const { bg } = Astro.props;
+---
+<section id="s13" class={`sec bg-${bg}`}><div class="in">
+  <SectionHead {...s} />
+  <div class="steps">
+    <div class="stage" aria-hidden="true">
+      <div class="stage-pics">{s.items.map((i, n) => <Img name={i.img} class={n ? '' : 'on'} />)}<span class="stage-n">1 / {s.items.length}</span></div>
+      <div class="stage-bar"><i style={`transform:scaleX(${1 / s.items.length})`}></i></div>
+    </div>
+    <ol>{s.items.map((i, n) => <li class="step"><Img name={i.img} /><span class="no">{n + 1}단계</span><h3>{i.title}</h3><p>{i.body}</p></li>)}</ol>
+  </div>
+</div></section>

@@ -1,0 +1,8 @@
+---
+import { site, contact } from '../data/site';
+import { rich, filled } from '../data/text';
+---
+<p class="direct"><b>{contact.direct}</b>
+  {filled(site.phone) ? <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a> : <span set:html={rich(site.phone)} />}
+  {filled(site.email) ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span set:html={rich(site.email)} />}
+</p>

@@ -1,0 +1,13 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Zoom from '../components/Zoom.astro';
+import { reviews as s } from '../data/site';
+import { rich } from '../data/text';
+const { bg } = Astro.props;
+---
+<section id="s08" class={`sec bg-${bg}`}><div class="in">
+  <SectionHead {...s} />
+  <div class="grid n2">{s.big.map((p) => <div class="card shot"><Zoom name={p} /></div>)}</div>
+  <div class="flow shots" style="margin-top:19px"><ul>{s.flow.map((p) => <li class="card shot"><Zoom name={p} /></li>)}</ul></div>
+  <div class="grid gap-m">{s.texts.map((t) => <figure class="card say"><blockquote set:html={rich(t.text)} /><figcaption set:html={rich(t.who)} /></figure>)}</div>
+</div></section>

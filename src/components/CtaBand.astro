@@ -1,0 +1,9 @@
+---
+import { bands, ui } from '../data/site';
+import { pick } from '../data/sections';
+const band = bands[Astro.props.id as keyof typeof bands];
+---
+<aside class="band"><div class="in">
+  <div><b>{band.title}</b><p>{band.body}</p></div>
+  {pick('s19').map((m) => <a class="btn" href={`#${m.id}`}>{ui.apply}</a>)}
+</div></aside>

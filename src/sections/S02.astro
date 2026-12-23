@@ -1,0 +1,14 @@
+---
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import { pains } from '../data/site';
+---
+<section id="s02" class="sec bg-main"><div class="in">
+  <SectionHead {...pains} />
+  <div class="grid">{pains.items.map((p) => (
+    <div class="flip">
+      <div class="face front"><h3>{p.title}</h3><blockquote>{p.quote}</blockquote><p>{p.body}</p><button type="button">{pains.open}</button></div>
+      <div class="face back"><h3>{pains.open}</h3><ul>{p.answer.map((a) => <li><Icon name="check" />{a}</li>)}</ul><button type="button">{pains.back}</button></div>
+    </div>
+  ))}</div>
+</div></section>

@@ -1,0 +1,34 @@
+---
+import { existsSync } from 'node:fs';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import { hero, ui } from '../data/site';
+import { rich, titled } from '../data/text';
+import { pick } from '../data/sections';
+// public/img/a-1.mp4 를 넣으면 배경이 영상으로 바뀐다. 없으면 a-1.jpg 를 천천히 움직인다
+const video = existsSync('public/img/a-1.mp4');
+---
+<section id="s01" class="s01 bg-deep">
+<div class="scene" aria-hidden="true">
+  {video ? <video src="/img/a-1.mp4" poster="/img/a-1.jpg" autoplay muted loop playsinline></video> : <Img name="a-1" eager />}
+</div>
+<div class="in">
+  <div>
+    <p class="badge">{hero.badge}</p>
+    <h1 set:html={titled(hero.title, 'grad').replace('<br>', '')} />
+    <p class="rotate"><span class="sr">{hero.words.join(', ')}</span><span aria-hidden="true">{hero.rotateBefore} <b id="word" data-words={hero.words.join('|')}>{hero.words[0]}</b> {hero.rotateAfter}</span></p>
+    <p class="lead" set:html={rich(hero.lead)} />
+    <div class="cta">
+      {pick('s19').map((m) => <a class="btn" href={`#${m.id}`}>{ui.applyLong}</a>)}
+      {pick('s03').map((m) => <a class="btn ghost" href={`#${m.id}`}>{hero.more}</a>)}
+    </div>
+    <ul class="pills">{hero.pills.map((p) => <li>{p}</li>)}</ul>
+  </div>
+  <div class="sheet">
+    <p class="sheet-date"><b>{hero.cardTitle}</b><span>{hero.cardNote}</span></p>
+    <dl class="stats">{hero.stats.map((s) => <div><dt>{s.label}</dt><dd><span class="count" set:html={rich(s.value)} /><small>{s.unit}</small></dd></div>)}</dl>
+    <ul class="chan">{hero.channels.map((c) => <li><b>{c.name}</b><i style={`--v:${c.bar}%`}></i><span set:html={rich(c.role)} /></li>)}</ul>
+    {pick('s03').map((m) => <a class="sheet-link" href={`#${m.id}`}>{hero.cardLink}<Icon name="down" size={15} /></a>)}
+  </div>
+</div>
+</section>
